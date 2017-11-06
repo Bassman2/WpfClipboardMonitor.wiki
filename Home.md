@@ -5,7 +5,8 @@ WPF Clipboard Monitor is written in pure WPF. It does not use any Forms library.
 ## Example: Clipboard Monitor as member
 The ClipboardMonitor class can be used as a member of your main window.
 
-MainWindow.xaml.cs
+### MainWindow.xaml.cs
+
     using System;
     using System.IO;
     using System.Windows;
@@ -57,8 +58,9 @@ MainWindow.xaml.cs
 ## Example: Clipboard Monitor as window derived class with event
 The ClipboardMonitarWindow class can be used as the base of your MainWindow with event handling.
 
-MainWindow.xaml
-Copy<ClipboardMonitorWindow x:Class="ImageCatcher.MainWindow"
+### MainWindow.xaml
+
+    <ClipboardMonitorWindow x:Class="ImageCatcher.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -67,61 +69,63 @@ Copy<ClipboardMonitorWindow x:Class="ImageCatcher.MainWindow"
         mc:Ignorable="d"
         Title="Image Catcher" Height="70" Width="260" Icon="Camera.ico"
         ClipboardUpdate="ClipboardMonitorWindow_ClipboardUpdate">
-    <Grid>
+        <Grid>
+     
+        </Grid>
+    </ClipboardMonitorWindow>
 
-    </Grid>
-</ClipboardMonitorWindow>
-MainWindow.xaml.cs
-Copyusing System;
-using System.IO;
-using System.Windows;
-using System.Windows.Media.Imaging;
-using WpfClipboardMonitor;
+### MainWindow.xaml.cs
 
-namespace ImageCatcher
-{
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : ClipboardMonitorWindow
+    using System;
+    using System.IO;
+    using System.Windows;
+    using System.Windows.Media.Imaging;
+    using WpfClipboardMonitor;
+    
+    namespace ImageCatcher
     {
-        private string path;
-
-        public MainWindow()
+        /// <summary>
+        /// Interaction logic for MainWindow.xaml
+        /// </summary>
+        public partial class MainWindow : ClipboardMonitorWindow
         {
-            InitializeComponent();
-
-            this.path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Clipboard");
-            Directory.CreateDirectory(this.path);
-
-        }
-
-        private void ClipboardMonitorWindow_ClipboardUpdate(object sender, EventArgs e)
-        {
-            try
-            { 
-                if (Clipboard.ContainsImage())
-                {
-                    string filePath = Path.Combine(this.path, $"Image_{DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss")}.jpg");
-                    using (var file = File.Create(filePath))
+            private string path;
+    
+            public MainWindow()
+            {
+                InitializeComponent();
+    
+                this.path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Clipboard");
+                Directory.CreateDirectory(this.path);
+            }
+    
+            private void ClipboardMonitorWindow_ClipboardUpdate(object sender, EventArgs e)
+            {
+                try
+                { 
+                    if (Clipboard.ContainsImage())
                     {
-                        JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-                        encoder.Frames.Add(BitmapFrame.Create(Clipboard.GetImage()));
-                        encoder.Save(file);
+                        string filePath = Path.Combine(this.path, $"Image_{DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss")}.jpg");
+                        using (var file = File.Create(filePath))
+                        {
+                            JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+                            encoder.Frames.Add(BitmapFrame.Create(Clipboard.GetImage()));
+                            encoder.Save(file);
+                        }
                     }
                 }
+                catch
+                { }
             }
-            catch
-            { }
         }
     }
-}
 
 ## Example: Clipboard Monitor as window derived class with method override
 The ClipboardMonitarWindow class can be used as the base of your MainWindow with a overwritten method.
 
-MainWindow.xaml
-Copy<ClipboardMonitorWindow x:Class="ImageCatcher.MainWindow"
+### MainWindow.xaml
+
+    <ClipboardMonitorWindow x:Class="ImageCatcher.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -129,12 +133,14 @@ Copy<ClipboardMonitorWindow x:Class="ImageCatcher.MainWindow"
         xmlns:local="clr-namespace:ImageCatcher"
         mc:Ignorable="d"
         Title="Image Catcher" Height="70" Width="260" Icon="Camera.ico">
-    <Grid>
+        <Grid>
+    
+        </Grid>
+    </ClipboardMonitorWindow>
 
-    </Grid>
-</ClipboardMonitorWindow>
-MainWindow.xaml.cs
-Copyusing System;
+### MainWindow.xaml.cs
+
+    using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Media.Imaging;
