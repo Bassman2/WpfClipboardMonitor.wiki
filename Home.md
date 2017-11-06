@@ -254,3 +254,5 @@ The ClipboardMonitarWindow class can be used as the base of your MainWindow with
             }
         }
     }
+
+See the WpfClipboardMonitor.chm for more information.
