@@ -141,54 +141,55 @@ The ClipboardMonitarWindow class can be used as the base of your MainWindow with
 ### MainWindow.xaml.cs
 
     using System;
-using System.IO;
-using System.Windows;
-using System.Windows.Media.Imaging;
-using WpfClipboardMonitor;
-
-namespace ImageCatcher
-{
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : ClipboardMonitorWindow
+    using System.IO;
+    using System.Windows;
+    using System.Windows.Media.Imaging;
+    using WpfClipboardMonitor;
+    
+    namespace ImageCatcher
     {
-        private string path;
-
-        public MainWindow()
+        /// <summary>
+        /// Interaction logic for MainWindow.xaml
+        /// </summary>
+        public partial class MainWindow : ClipboardMonitorWindow
         {
-            InitializeComponent();
-
-            this.path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Clipboard");
-            Directory.CreateDirectory(this.path);
-        }
-
-        protected override void OnClipboardUpdate()
-        {
-            try
+            private string path;
+    
+            public MainWindow()
             {
-                if (Clipboard.ContainsImage())
+                InitializeComponent();
+    
+                this.path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Clipboard");
+                Directory.CreateDirectory(this.path);
+            }
+    
+            protected override void OnClipboardUpdate()
+            {
+                try
                 {
-                    string filePath = Path.Combine(this.path, $"Image_{DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss")}.jpg");
-                    using (var file = File.Create(filePath))
+                    if (Clipboard.ContainsImage())
                     {
-                        JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-                        encoder.Frames.Add(BitmapFrame.Create(Clipboard.GetImage()));
-                        encoder.Save(file);
+                        string filePath = Path.Combine(this.path, $"Image_{DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss")}.jpg");
+                        using (var file = File.Create(filePath))
+                        {
+                            JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+                            encoder.Frames.Add(BitmapFrame.Create(Clipboard.GetImage()));
+                            encoder.Save(file);
+                        }
                     }
                 }
+                catch
+                { }
             }
-            catch
-            { }
         }
     }
-}
 
 ## Example: Clipboard Monitor as window derived class in a MVVM environment
 The ClipboardMonitarWindow class can be used as the base of your MainWindow with a command for MVVM architecture.
 
-MainView.xaml
-Copy<ClipboardMonitorWindow x:Class="ImageCatcher.MainView"
+### MainView.xaml
+
+    <ClipboardMonitorWindow x:Class="ImageCatcher.MainView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -197,57 +198,59 @@ Copy<ClipboardMonitorWindow x:Class="ImageCatcher.MainView"
         mc:Ignorable="d"
         Title="Image Catcher" Height="70" Width="260" Icon="Camera.ico"
         ClipboardUpdateCommand="{Binding ClipboardUpdateCommand}">
-    <Window.DataContext>
-        <local:MainViewModel/>
-    </Window.DataContext>
-    <Grid>
+        <Window.DataContext>
+            <local:MainViewModel/>
+        </Window.DataContext>
+        <Grid>
+    
+        </Grid>
+    </ClipboardMonitorWindow>
 
-    </Grid>
-</ClipboardMonitorWindow>
-MainViewModel.cs
-Copyusing System;
-using System.IO;
-using System.Windows;
-using System.Windows.Media.Imaging;
+### MainViewModel.cs
 
-namespace ImageCatcher
-{
-    public class MainViewModel
+    using System;
+    using System.IO;
+    using System.Windows;
+    using System.Windows.Media.Imaging;
+    
+    namespace ImageCatcher
     {
-        private string path;
-
-        public DelegateCommand ClipboardUpdateCommand { get; private set; }
-
-        public MainViewModel()
+        public class MainViewModel
         {
-            this.ClipboardUpdateCommand = new DelegateCommand(OnClipboardUpdate, OnCanClipboardUpdate);
-
-            this.path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Clipboard");
-            Directory.CreateDirectory(this.path);
-        }
-
-        public void OnClipboardUpdate()
-        {
-            try
+            private string path;
+    
+            public DelegateCommand ClipboardUpdateCommand { get; private set; }
+    
+            public MainViewModel()
             {
-                if (Clipboard.ContainsImage())
+                this.ClipboardUpdateCommand = new DelegateCommand(OnClipboardUpdate, OnCanClipboardUpdate);
+    
+                this.path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Clipboard");
+                Directory.CreateDirectory(this.path);
+            }
+    
+            public void OnClipboardUpdate()
+            {
+                try
                 {
-                    string filePath = Path.Combine(this.path, $"Image_{DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss")}.jpg");
-                    using (var file = File.Create(filePath))
+                    if (Clipboard.ContainsImage())
                     {
-                        JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-                        encoder.Frames.Add(BitmapFrame.Create(Clipboard.GetImage()));
-                        encoder.Save(file);
+                        string filePath = Path.Combine(this.path, $"Image_{DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss")}.jpg");
+                        using (var file = File.Create(filePath))
+                        {
+                            JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+                            encoder.Frames.Add(BitmapFrame.Create(Clipboard.GetImage()));
+                            encoder.Save(file);
+                        }
                     }
                 }
+                catch
+                { }
             }
-            catch
-            { }
-        }
 
-        public bool OnCanClipboardUpdate()
-        {
-            return true;
+            public bool OnCanClipboardUpdate()
+            {
+                return true;
+            }
         }
     }
-}
