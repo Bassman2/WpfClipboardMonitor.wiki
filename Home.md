@@ -2,6 +2,11 @@
 
 WPF Clipboard Monitor is written in pure WPF. It does not use any Forms library. It can be used in a lot of different ways.
 
+## Download
+
+[NuGet Package](https://www.nuget.org/packages/WpfClipboardMonitor/)
+
+
 ## Example: Clipboard Monitor as member
 The ClipboardMonitor class can be used as a member of your main window.
 
